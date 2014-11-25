@@ -1,6 +1,6 @@
 Welcome to the Verba wiki!
 
-[Type System](https://github.com/sircodesalotOfTheRound/Verba/wiki/TypeSystem/)
+[Type System](https://github.com/sircodesalotOfTheRound/Verba/wiki/Type-System/)
 
 Creating Classes:
 
