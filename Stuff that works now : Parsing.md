@@ -26,11 +26,17 @@ namesapce a_namespace {
   trait MyTrait
   class SimpleClass
   class DerivedClass : SimpleClass, MyTrait
-  class Person(first_name : utf, last_name : utf, age : int)
+  class InlineClass(first_name : utf, last_name : utf, age : int)
 
-  class Contructor {
+  class MuliContructorClass {
+    val member_variable : int
     public Constructor(value : int) {
-      print(value)
+      member_variable = value
+    }
+
+    public Constructor(value : int, string : utf) {
+      member_variable = int
+      print(string)
     }
   }
 
@@ -59,5 +65,36 @@ markup MyMarkup {
     </parent>
     <node />
   <root>
+}
+```
+
+The above code can be parsed using a parse-only build:
+
+```
+// Sandbox.java:
+
+package com.verba.scratchpad;
+
+import com.verba.language.build.Build;
+import com.verba.language.build.BuildConfiguration;
+import com.verba.language.graph.expressions.modifiers.ExpressionModifierInfo;
+import com.verba.language.graph.symbols.table.entries.Symbol;
+import com.verba.language.parse.expressions.VerbaExpression;
+import com.verba.language.parse.expressions.blockheader.functions.FunctionDeclarationExpression;
+import com.verba.tools.files.FileTools;
+
+public class Sandbox {
+  public static void main(String[] args) throws Exception {
+    BuildConfiguration configuration = new BuildConfiguration()
+      .isDebugBuild(true)
+      .shouldCreateSymbolTable(false)
+      .shouldEmitCode(false);
+
+    Build build = Build.fromSingleFile("ParseOnly.v", configuration);
+
+    for (VerbaExpression expression : build.allExpressions()) {
+      System.out.println(expression);
+    }
+  }
 }
 ```
