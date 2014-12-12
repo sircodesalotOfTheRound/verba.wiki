@@ -28,7 +28,7 @@ namesapce a_namespace {
   fn my_function() {
     val type_inferred_literal = 42
     val mut mutable_literal = "welcome"
-    val explicit_type_object : MyClass = new MyClass
+    val explicit_type_object : obj = new MyClass
 
     val dependency = inject MyTrait
 
@@ -42,5 +42,14 @@ namesapce a_namespace {
     val future_value = async nested_function()
     return future_value
   }
+}
+
+markup MyMarkup {
+  <root>
+    <parent>
+      <child/>
+    </parent>
+    <node />
+  <root>
 }
 ```
