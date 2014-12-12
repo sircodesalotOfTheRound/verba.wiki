@@ -1,4 +1,4 @@
-Currently, the parser is able to parse and graph the following expressions:
+Currently, the parser is able to parse and correctly graph the following expressions:
 
 ```
 #: Importing namespaces
@@ -44,7 +44,6 @@ namesapce a_namespace {
     val dependency = inject MyTrait
 
     val array = [ 1, 2, 3 ]
-    #: val djson = { first: "first" }
 
     #: Async call to empty nested function
     fn nested_function
