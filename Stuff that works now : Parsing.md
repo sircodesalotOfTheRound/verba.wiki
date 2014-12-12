@@ -97,4 +97,25 @@ public class Sandbox {
     }
   }
 }
+
+// Output:
+com.verba.language.parse.expressions.codepage.VerbaCodePage@238e0d81
+com.verba.language.parse.expressions.blockheader.varname.NamedValueExpression@31221be2
+com.verba.language.parse.expressions.blockheader.varname.NamedValueExpression@377dca04
+com.verba.language.parse.expressions.blockheader.functions.FunctionDeclarationExpression@728938a9
+com.verba.language.parse.expressions.blockheader.functions.FunctionDeclarationExpression@21b8d17c
+com.verba.language.parse.expressions.blockheader.functions.FunctionDeclarationExpression@6433a2
+com.verba.language.parse.expressions.blockheader.varname.NamedValueExpression@5910e440
+com.verba.language.parse.expressions.blockheader.varname.NamedValueExpression@6267c3bb
+com.verba.language.parse.expressions.blockheader.classes.PolymorphicDeclarationExpression@533ddba
+com.verba.language.parse.expressions.blockheader.classes.PolymorphicDeclarationExpression@246b179d
+com.verba.language.parse.expressions.blockheader.classes.PolymorphicDeclarationExpression@7a07c5b4
+com.verba.language.parse.expressions.blockheader.classes.PolymorphicDeclarationExpression@26a1ab54
+com.verba.language.parse.expressions.blockheader.classes.PolymorphicDeclarationExpression@3d646c37
+com.verba.language.parse.expressions.statements.declaration.ValDeclarationStatement@41cf53f9
+com.verba.language.parse.expressions.blockheader.varname.NamedValueExpression@5a10411
+com.verba.language.parse.expressions.blockheader.varname.NamedValueExpression@2ef1e4fa
+com.verba.language.parse.expressions.blockheader.varname.NamedValueExpression@306a30c7
+com.verba.language.parse.expressions.blockheader.varname.NamedValueExpression@b81eda8
+...
 ```
