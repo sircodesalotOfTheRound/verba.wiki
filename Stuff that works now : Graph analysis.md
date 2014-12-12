@@ -131,4 +131,14 @@ public class Sandbox {
     }
   }
 }
+
+// Output:
+Is this derived from Base? true
+Is this derived from BaseTrait? true
+Is this derived from NonTrait? false
+
+Derived class has member: Derived.local_function of type FunctionDeclarationExpression
+Derived class has member: Derived.local_member of type ValDeclarationStatement
+Derived class has member: Base.base_class_member of type ValDeclarationStatement
+Derived class has member: BaseTrait.base_trait_function of type FunctionDeclarationExpression
 ```
