@@ -117,7 +117,8 @@ public class Sandbox {
       .shouldEmitCode(false);
 
     Build build = Build.fromSingleFile("GraphingTests.v", configuration);
-    PolymorphicDeclarationExpression derivedClass = build.symbolTable().findSymbolForType("Derived")
+    PolymorphicDeclarationExpression derivedClass = build.symbolTable()
+      .findSymbolForType("Derived")
       .expressionAs(PolymorphicDeclarationExpression.class);
 
     System.out.println("Is this derived from Base? " + derivedClass.isDerivedFrom("Base"));
