@@ -4,7 +4,17 @@ Currently, the parser is able to parse and graph the following expressions:
 # Importing namespaces
 withns vm.some_namespace
 
+# Some basic functionality
 namesapce a_namespace {
+
+  #[HashTag]
+  #[GenericHashtag<String>]
+  #[HashtagWithLambda(x -> x)]
+  @[SimpleAspect]
+  @[named_aspect : SomeAspect]
+  @[newed_aspect : new NewedAspect]
+  @[injected_aspect : inject NewedAspect]
+  fn tagged_up_function { }
 
   # Some simple functions:
   fn an_empty_function
@@ -40,13 +50,7 @@ namesapce a_namespace {
     fn nested_function
     val future_value = async nested_function()
     return future_value
-
   }
-
-  #[HashTag]
-  #[GenericHashtag<String>]
-  @[Aspect]
-  fn function_decoration
 }
 
 markup MyMarkup {
