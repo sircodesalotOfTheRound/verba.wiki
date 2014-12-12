@@ -1,10 +1,10 @@
 Currently, the parser is able to parse and graph the following expressions:
 
 ```
-# Importing namespaces
+#: Importing namespaces
 withns vm.some_namespace
 
-# Some basic functionality
+#: Some basic functionality
 namesapce a_namespace {
 
   #[HashTag]
@@ -16,13 +16,13 @@ namesapce a_namespace {
   @[injected_aspect : inject NewedAspect]
   fn tagged_up_function { }
 
-  # Some simple functions:
+  #: Some simple functions:
   fn an_empty_function
   fn paramaterized_function(string_parameter : utf) {
    print(string_parameter)
   }
 
-  # Some polymorphics
+  #: Some polymorphics
   trait MyTrait
   class SimpleClass
   class DerivedClass : SimpleClass, MyTrait
@@ -34,7 +34,7 @@ namesapce a_namespace {
     }
   }
 
-  # Object Types
+  #: Object Types
   fn my_function() {
     val type_inferred_literal = 42
     val explicit_type : object = new Object()
@@ -44,9 +44,9 @@ namesapce a_namespace {
     val dependency = inject MyTrait
 
     val array = [ 1, 2, 3 ]
-    #val djson = { first: "first" }
+    #: val djson = { first: "first" }
 
-    # Async call to empty nested function
+    #: Async call to empty nested function
     fn nested_function
     val future_value = async nested_function()
     return future_value
