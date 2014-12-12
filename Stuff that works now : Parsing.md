@@ -27,21 +27,26 @@ namesapce a_namespace {
   # Object Types
   fn my_function() {
     val type_inferred_literal = 42
+    val explicit_type : object = new Object()
     val mut mutable_literal = "welcome"
-    val explicit_type_object : obj = new MyClass
+    val lambda = (lhs, rhs) -> lhs + rhs
 
     val dependency = inject MyTrait
 
     val array = [ 1, 2, 3 ]
     #val djson = { first: "first" }
 
-    fn nested_function() {
-
-    }
-
+    # Async call to empty nested function
+    fn nested_function
     val future_value = async nested_function()
     return future_value
+
   }
+
+  #[HashTag]
+  #[GenericHashtag<String>]
+  @[Aspect]
+  fn function_decoration
 }
 
 markup MyMarkup {
