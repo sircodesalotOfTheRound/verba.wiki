@@ -1,15 +1,46 @@
-Welcome to the Verba wiki!
-
-[Type System](https://github.com/sircodesalotOfTheRound/Verba/wiki/Type-System/)
-
-Creating Classes:
+Currently, the parser is able to parse and graph the following expressions:
 
 ```
-# parameterless inline format
-class Base
-class Derived : Base
+# Importing namespaces
+withns vm.some_namespace
 
-# parameterized inline format
-class Person(public first_name : utf, public last_name : utf)
-class Teacher(public grade_level : int32) : Person
+namesapce a_namespace {
+
+  # Some simple functions:
+  fn an_empty_function
+  fn paramaterized_function(string_parameter : utf) {
+   print(string_parameter)
+  }
+
+  # Some polymorphics
+  trait MyTrait
+  class SimpleClass
+  class DerivedClass : SimpleClass, MyTrait
+  class Person(first_name : utf, last_name : utf, age : int)
+
+  class Contructor {
+    public Constructor(value : int) {
+      print(value)
+    }
+  }
+
+  # Object Types
+  fn my_function() {
+    val type_inferred_literal = 42
+    val mut mutable_literal = "welcome"
+    val explicit_type_object : MyClass = new MyClass
+
+    val dependency = inject MyTrait
+
+    val array = [ 1, 2, 3 ]
+    #val djson = { first: "first" }
+
+    fn nested_function() {
+
+    }
+
+    val future_value = async nested_function()
+    return future_value
+  }
+}
 ```
