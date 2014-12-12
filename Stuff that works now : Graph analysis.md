@@ -34,15 +34,13 @@ fn returns_chain {
 Run against the following code:
 
 ```
+// Sandbox.java
 import com.verba.language.build.Build;
 import com.verba.language.build.BuildConfiguration;
 import com.verba.language.parse.expressions.blockheader.functions.FunctionDeclarationExpression;
 import com.verba.language.parse.expressions.categories.NamedExpression;
 import com.verba.language.parse.expressions.categories.TypedExpression;
 
-/**
- * Created by sircodesalot on 14-2-16.
- */
 public class Sandbox {
   public static void main(String[] args) throws Exception {
     BuildConfiguration configuration = new BuildConfiguration()
@@ -63,6 +61,7 @@ public class Sandbox {
   }
 }
 
+// Output:
 returns_unit 	[returns: unit]
 returns_utf 	[returns: utf]
 returns_int 	[returns: int]
