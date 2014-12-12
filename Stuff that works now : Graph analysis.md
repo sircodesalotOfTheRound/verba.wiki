@@ -1,3 +1,5 @@
+The following samples come from the file `GraphingTests.v`:
+
 ### Type inference:
 
 ```
@@ -69,4 +71,64 @@ returns_type 	[returns: MyClass]
 returns_dyna 	[returns: dynamic]
 returns_value 	[returns: int]
 returns_chain 	[returns: utf]
+```
+
+### Polymorphism
+
+```
+# Polymorphism tests
+class NonBase {
+  val not_a_member : utf
+}
+
+class Base {
+  val base_class_member = 1
+}
+
+trait BaseTrait {
+  fn base_trait_function() { }
+}
+
+class Derived : Base, BaseTrait {
+  fn local_function
+  val local_member : utf
+}
+```
+
+Run against the following code:
+
+```
+// Sandbox.java
+package com.verba.scratchpad;
+
+import com.verba.language.build.Build;
+import com.verba.language.build.BuildConfiguration;
+import com.verba.language.graph.symbols.table.entries.Symbol;
+import com.verba.language.parse.expressions.blockheader.classes.PolymorphicDeclarationExpression;
+
+/**
+ * Created by sircodesalot on 14-2-16.
+ */
+public class Sandbox {
+  public static void main(String[] args) throws Exception {
+    BuildConfiguration configuration = new BuildConfiguration()
+      .isDebugBuild(true)
+      .shouldCreateSymbolTable(true)
+      .shouldEmitCode(false);
+
+    Build build = Build.fromSingleFile("GraphingTests.v", configuration);
+    PolymorphicDeclarationExpression derivedClass = build.symbolTable().findSymbolForType("Derived")
+      .expressionAs(PolymorphicDeclarationExpression.class);
+
+    System.out.println("Is this derived from Base? " + derivedClass.isDerivedFrom("Base"));
+    System.out.println("Is this derived from BaseTrait? " + derivedClass.isDerivedFrom("BaseTrait"));
+    System.out.println("Is this derived from NonTrait? " + derivedClass.isDerivedFrom("NonTrait"));
+    System.out.println();
+
+    for (Symbol expression : derivedClass.allMembers()) {
+      System.out.println("Derived class has member: " + expression.fqn() + " of type " +
+        expression.expression().getClass().getSimpleName());
+    }
+  }
+}
 ```
