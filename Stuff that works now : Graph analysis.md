@@ -61,10 +61,13 @@ public class Sandbox {
 
       System.out.println(output);
     }
-
   }
 }
+```
 
+The following outputs the types for each function declaration:
+
+```
 // Output:
 returns_unit 	[returns: unit]
 returns_utf 	[returns: utf]
@@ -74,6 +77,8 @@ returns_dyna 	[returns: dynamic]
 returns_value 	[returns: int]
 returns_chain 	[returns: utf]
 ```
+
+Notice that functions that have no declared type return `unit` rather than `void`. This makes functional programming concepts such as mapping, as well as asynchronous programming much easier.
 
 ### Polymorphism
 
