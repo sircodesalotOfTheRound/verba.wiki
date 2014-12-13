@@ -139,7 +139,11 @@ public class Sandbox {
     }
   }
 }
+```
 
+This code generates the following output:
+
+```
 // Output:
 Is this derived from Base? true
 Is this derived from BaseTrait? true
