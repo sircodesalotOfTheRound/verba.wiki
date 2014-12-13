@@ -2,6 +2,8 @@ The following samples come from the file `GraphingTests.v`:
 
 ### Type inference:
 
+Since Verba is by default a statically typed language, it's important for it to be able to resolve the types of all functions and objects.
+
 ```
 
 #: These test simple literal return value
