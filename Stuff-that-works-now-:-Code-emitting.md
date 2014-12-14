@@ -1,3 +1,5 @@
+## Value loading and returning:
+
 Currently the compiler can generate opcodes for simple functions. For example, the following simple function:
 
 ```
@@ -31,3 +33,26 @@ means emit the opcode `0xd3` (`LdUi64`) to load the constant `5` into virtual va
 ```
 
 Calls a return with the value of virtual register 00.
+
+## Class contructors:
+
+
+```
+class MyClass {
+  public MyClass() {
+    val implicit_cast : object = "something"
+    print(implicit_cast)
+  }
+}
+```
+
+```
+(0xd1) LdStr: 	[varnum] 	00 	[text: something] 	[string-index: 1]
+(0x43) Call: 	[function-name: print] 	[fqn: 0]
+(0xc7) Ret: 
+(0xff) EndFunc: 
+
+Image: MyClass (18 bytes)
+02 00 00 00 d1 00 01 00 00 
+00 43 01 00 00 00 00 c7 ff 
+```
