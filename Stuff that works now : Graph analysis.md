@@ -2,7 +2,7 @@ The following samples come from the file `GraphingTests.v`:
 
 ### Type inference:
 
-Since Verba is by default a statically typed language, it's important for it to be able to resolve the types of all functions and objects.
+Since Verba is by default a statically typed language, it's important for it to be able to resolve the types of all functions and objects. The following sample lists a series of functions in verba code, each returning a different type.
 
 ```
 
@@ -35,7 +35,7 @@ fn returns_chain {
 }
 ```
 
-Run against the following code:
+We then parse this file using the verba compiler:
 
 ```
 // Sandbox.java
@@ -78,13 +78,16 @@ returns_value 	[returns: int]
 returns_chain 	[returns: utf]
 ```
 
-Notice that functions that have no declared type return `unit` rather than `void`. This makes functional programming concepts such as mapping, as well as asynchronous programming much easier.
+Notice that the compiler was able to correctly resolve the return type for each function. Also, functions that have no declared type return `unit` rather than `void`. This makes functional programming concepts such as mapping, as well as asynchronous programming much easier to implement, as well as much more uniform to the developer.
 
 ### Polymorphism
 
+Currently, the verba compiler also understands `class` and `trait` polymorphism. For example, we'll demonstrate the compiler determining a the class hierarchy for `Derived` below:
+
 ```
 # Polymorphism tests
-class NonBase {
+
+trait NonTrait {
   val not_a_member : utf
 }
 
@@ -102,7 +105,7 @@ class Derived : Base, BaseTrait {
 }
 ```
 
-Run against the following code:
+We'll compile it using the following code:
 
 ```
 // Sandbox.java
@@ -154,3 +157,5 @@ Derived class has member: Derived.local_member of type ValDeclarationStatement
 Derived class has member: Base.base_class_member of type ValDeclarationStatement
 Derived class has member: BaseTrait.base_trait_function of type FunctionDeclarationExpression
 ```
+
+Notice that the compiler was able to determine that `Derived` is indeed derived from `Base` (`class`) and `BaseTrait` (`trait`), but not `NonTrait` (trait). Also, the compiler was able to determine the fully-qualified names for each of the members of the class.
