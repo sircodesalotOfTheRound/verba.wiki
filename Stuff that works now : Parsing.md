@@ -93,6 +93,10 @@ public class Sandbox {
     }
   }
 }
+```
+
+Iterating through each `Expression` captured from the build above produces the output:
+```
 
 // Output:
 com.verba.language.parse.expressions.codepage.VerbaCodePage@238e0d81
