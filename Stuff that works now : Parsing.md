@@ -1,4 +1,10 @@
-Currently, the parser is able to parse and correctly graph the following expressions from `ParseOnly.v`:
+Compilers typically fall into three phases: 
+
+* Parse
+* Syntax Tree / Symbol Table
+* Outputted Code
+
+Since not all features are currently fully implemented, this page demonstrates the features that are at least implemented at the level of parse. The parser is able to correctly recognize and structure the following expressions (from `ParseOnly.v`):
 
 ```
 #: Importing namespaces
