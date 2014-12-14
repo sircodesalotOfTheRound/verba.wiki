@@ -85,6 +85,8 @@ The fqn for `first` would be `0`, but the fqn for `second` would be `0.1`, becau
 
 ## Class Contructors:
 
+The verba compiler can also currently parse and build constructor functions:
+
 ```
 class MyClass {
   public MyClass() {
@@ -93,6 +95,8 @@ class MyClass {
   }
 }
 ```
+
+The emitted opcodes for this function are:
 
 ```
 (0xd1) LdStr: 	[varnum] 	00 	[text: something] 	[string-index: 1]
@@ -104,3 +108,5 @@ Image: MyClass (18 bytes)
 02 00 00 00 d1 00 01 00 00 
 00 43 01 00 00 00 00 c7 ff 
 ```
+
+You'll note here that the compiler was able to infer that the result of `print` should not be captured, and so it emitted a `Call` opcode, rather than the `CallRet` opcode we saw earlier. It does this by walking the expression tree graph to determine what happens with the value after the function returns.
