@@ -57,7 +57,7 @@ means emit the opcode `0xd3` (`LdUi64`) to load the constant `5` into virtual va
 (0xc8) RetV: 	[varnum] 	00 
 ```
 
-Performs a return with the value of virtual register 00.
+Performs a return with the value of virtual register `00`.
 
 ### Method calls:
 
