@@ -33,7 +33,7 @@ And for `simple_function`, we have:
 ```
 (0xd3) LdUi64: 	[varnum] 	00 	[value] 	05 
 (0xd1) LdStr: 	[varnum] 	01 	[text: string] 	[string-index: 2]
-(0x44) CallRt: 	[function-name: returns_boolean] 	[fqn: 1]	[store-location] 	02 
+(0x44) CallRt: 	[function-name: returns_boolean] 	[fqn: 0]	[store-location] 	02 
 (0xc8) RetV: 	[varnum] 	00 
 (0xff) EndFunc: 
 
@@ -43,6 +43,8 @@ Image: simple_function (30 bytes)
 00 44 01 01 00 00 00 02 c8 00 
 ff  
 ```
+
+### Virtual Variable Registers:
 
 Here, `[varnum]` corresponds to which virtual register to load the value into. So:
 ```
@@ -55,10 +57,33 @@ means emit the opcode `0xd3` (`LdUi64`) to load the constant `5` into virtual va
 (0xc8) RetV: 	[varnum] 	00 
 ```
 
-Calls a return with the value of virtual register 00.
+Performs a return with the value of virtual register 00.
+
+### Method calls:
+
+Near the end of `simple_function` we see an example of a function call with a return value:
+
+```
+(0x44) CallRt:  [function-name: returns_boolean]    
+                [fqn: 0]    [store-location]    02 
+```
+
+Here `CallRt (0x44)` performs a call and stores the return value in the virtual register indicated by `[store-location]`. Notice that the plain string name of the function being called is `returns_boolean`, however, it's fully-qualified name (fqn) is `0`. The way this works is all strings are stored in a string table, and then referenced using string index numbers. 
+
+Since `returns_boolean` is the first string entry in the program, it's fqn is `0`, and `simple_function` is fqn `1`. However, what about something like this:
+
+```
+fn first {
+  fn second {
+
+  }
+}
+```
+
+The fqn for `first` would be `0`, but the fqn for `second` would be `0.1`, because although the string `second` by itself has a string index of `1`, it is nested within the `first` namespace, thus its location is `0.1`, and not simply `1`.
+
 
 ## Class Contructors:
-
 
 ```
 class MyClass {
