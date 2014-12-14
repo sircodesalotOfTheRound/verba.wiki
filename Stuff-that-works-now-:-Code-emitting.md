@@ -1,1 +1,33 @@
-<Not here yet>
+Currently the compiler can generate opcodes for simple functions. For example, the following simple function:
+
+```
+fn simple_function {
+  val number = 5
+  return number
+}
+```
+
+Generates the following byte code lit image:
+
+```
+(0xd3) LdUi64: 	[varnum] 	00 	[value] 	05 
+(0xc8) RetV: 	[varnum] 	00 
+(0xff) EndFunc: 
+
+Image: simple_function (17 bytes)
+00 00 00 00 d3 00 05 00 00 
+00 00 00 00 00 c8 00 ff 
+```
+
+Here, `[varnum]` corresponds to which virtual register to load the value into. So:
+```
+(0xd3) LdUi64: 	[varnum] 	00 	[value] 	05 
+```
+
+means emit the opcode `0xd3` (`LdUi64`) to load the constant `5` into virtual variable `0`. The following statement:
+
+```
+(0xc8) RetV: 	[varnum] 	00 
+```
+
+Calls a return with the value of virtual register 00.
