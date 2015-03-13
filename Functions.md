@@ -24,4 +24,3 @@ fn outer_function {
   fn inner_function { }
 }
 ```
-
