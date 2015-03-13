@@ -13,5 +13,15 @@ fn returns_an_int64 {
   return int_64
 }
 
+// No return value? Returns 'unit'.
+fn returns_unit { }
+```
+
+Functions can also be nested within other functions:
 
 ```
+fn outer_function {
+  fn inner_function { }
+}
+```
+
