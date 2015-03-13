@@ -24,3 +24,11 @@ fn outer_function {
   fn inner_function { }
 }
 ```
+
+Functions can also be made generic using the diamond operator(`< ... >`):
+
+```
+fn cast_to_t<T>(thing : object) {
+  return thing :> T
+}
+```
