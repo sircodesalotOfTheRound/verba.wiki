@@ -13,3 +13,17 @@ class InlineClass(x, y)
 class InlineClassWithNoParameters
 class InlineClassWithBody(x, y) { }
 ```
+
+## Traits
+Traits are non-instantiable units for mixing into classes:
+```
+trait Lover {
+  public abstract love()
+}
+
+trait Fighter {
+  public abstract fight()
+}
+
+class Man : Lover, Fighter
+```
