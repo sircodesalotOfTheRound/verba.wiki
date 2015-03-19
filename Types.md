@@ -36,5 +36,7 @@ trait SecondTrait
 
 abstract class AbstractBaseClass
 
-class ConcreteClass
+class ConcreteClass : AbstractBaseClass, FirstTrait, SecondTrait
 ```
+
+> Note that the base class must be the first item in the list.
