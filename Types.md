@@ -25,7 +25,10 @@ trait Fighter {
   public abstract fn fight()
 }
 
-class Man : Lover, Fighter
+class Man : Lover, Fighter {
+  public override fn fight { ... }
+  public override fn love { ... }
+}
 ```
 
 ## Inheritance
