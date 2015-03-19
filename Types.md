@@ -18,11 +18,11 @@ class InlineClassWithBody(x, y) { }
 Traits are non-instantiable units for mixing into classes:
 ```
 trait Lover {
-  public abstract fn love()
+  public abstract fn love
 }
 
 trait Fighter {
-  public abstract fn fight()
+  public abstract fn fight
 }
 
 class Man : Lover, Fighter {
