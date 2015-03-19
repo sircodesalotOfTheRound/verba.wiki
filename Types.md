@@ -27,3 +27,14 @@ trait Fighter {
 
 class Man : Lover, Fighter
 ```
+
+## Inheritance
+Classes can extend one base class, but implement base traits. Inheritance is performed using the `:` operator.
+```
+trait FirstTrait
+trait SecondTrait
+
+abstract class AbstractBaseClass
+
+class ConcreteClass
+```
