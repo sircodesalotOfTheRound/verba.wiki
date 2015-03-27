@@ -43,3 +43,23 @@ class ConcreteClass : AbstractBaseClass, FirstTrait, SecondTrait
 ```
 
 > Note that the base class must be the first item in the list following the `:` operator.
+
+## Anonymous Classes
+Anonymous classes are 'nameless'. 
+
+```
+fn rectangle_info(length : int, width : utf) {
+  return new {
+    val length  # The value of length is inferred from the context
+    val width   # The value of width is also inferred.
+    val area = length * width
+    
+    # The value of perimeter is derived by using a private function.
+    val perimeter = double(length) + double(width)
+
+    private fn double(value : int) {
+      return 2 * value;
+    } 
+  }
+}
+```
